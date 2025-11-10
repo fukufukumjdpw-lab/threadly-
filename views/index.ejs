@@ -1,0 +1,20 @@
+<%- include('layout', { body: `
+<section class="create-thread">
+  ${user ? `
+  <form action="/create" method="POST">
+    <input type="text" name="title" placeholder="スレッドタイトルを入力" required />
+    <button type="submit">スレ立て</button>
+  </form>` : `<p><a href="/login">ログインしてスレ立て</a></p>`}
+</section>
+
+<section class="thread-list">
+  <h2>スレッド一覧</h2>
+  ${threads.length ? `
+  <ul>
+    ${threads.map(t => `
+      <li><a href="/thread/${t.id}">${t.title}</a>
+      <span> by ${t.username || "匿名"}｜${new Date(t.created_at).toLocaleString()}</span></li>
+    `).join('')}
+  </ul>` : `<p>まだスレッドがありません。</p>`}
+</section>
+` }) %>

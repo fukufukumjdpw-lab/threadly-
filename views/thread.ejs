@@ -1,0 +1,22 @@
+<%- include('layout', { body: `
+<section class="thread-view">
+  <h2>${thread.title}</h2>
+  <p>作成者：${thread.username || "匿名"}｜${new Date(thread.created_at).toLocaleString()}</p>
+  <div class="posts">
+    ${posts.length ? posts.map(p => `
+      <div class="post">
+        <div class="meta">${p.username || "匿名"}｜${new Date(p.created_at).toLocaleString()}</div>
+        <div class="content">${p.content}</div>
+      </div>
+    `).join('') : `<p>まだ投稿がありません。</p>`}
+  </div>
+</section>
+
+<section class="post-form">
+  ${user ? `
+  <form action="/thread/${thread.id}/post" method="POST">
+    <textarea name="content" placeholder="書き込み内容を入力" required></textarea>
+    <button type="submit">投稿</button>
+  </form>` : `<p><a href="/login">ログインして投稿</a></p>`}
+</section>
+` }) %>

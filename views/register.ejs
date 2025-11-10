@@ -1,0 +1,10 @@
+<%- include('layout', { body: `
+<h2>新規登録</h2>
+<form action="/register" method="POST" class="auth-form">
+  <input type="text" name="username" placeholder="名前" required />
+  <input type="password" name="password" placeholder="パスワード" required />
+  <button type="submit">登録</button>
+</form>
+<p>すでに登録済み？ <a href="/login">ログイン</a></p>
+${error ? `<p class="error">${error}</p>` : ""}
+` }) %>
