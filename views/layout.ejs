@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <title>Threadly</title>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header>
     <h1><a href="/">🧵 Threadly</a></h1>
     <nav>
       <% if (user) { %>
-        <span>こんにちは、<%= user %> さん</span>
+        <span>ようこそ <%= user.name %> さん</span>
         <a href="/logout">ログアウト</a>
       <% } else { %>
         <a href="/login">ログイン</a>
@@ -18,7 +18,9 @@
       <% } %>
     </nav>
   </header>
-  <main><%- body %></main>
-  <footer>© 2025 Threadly</footer>
+
+  <main>
+    <%- body %>
+  </main>
 </body>
 </html>
